@@ -87,7 +87,47 @@ console.log("Tableau fusionné : " , tableauFusionne);
 let mapVetement = new Map([
     ["T-shirt", 100],
     ["Chemise", 200],
-    ["Salova", 250],
+    ["Salouva", 250],
     ["Robes", 300]
 ]);
 console.log("Map des vêtements : ", mapVetement);
+
+// J'utilise  des Getters et Setters pour manipuler les données de ma MAP
+// Getter (anglais) = Accesseur (français) il permmet d'accéder a la map et de recuperer une valeur (value) à partir d'une clé (key)//J'utilise le Getter pour recuperer la valeur associée à la clé "Chemise"
+Exemple:
+console.log("Il y'a ",mapVetement.get("T-shirt"),"T-shirt");
+console.log("Il y'a ",mapVetement.get("Salouva"),"Salouva"); 
+
+
+// Setter (anglais) = Mutateur (français) il permet de modifier la map en ajoutant ou modifiant une paire clé-valeur (key-value)
+Exemple:
+mapVetement.set("Pantalon", 150);
+console.log("Map des vêtements après ajout : ", mapVetement);
+
+// je vais console log pour la taille de ma map
+console.log("Taille de la map des vêtements : ", mapVetement.size);
+
+// je vais utiliser la fonction forEach pour parcourir ma map et afficher chaque paire clé-valeur
+let text = "";
+mapVetement.forEach(function(value, key) {
+    text += key +  ' = ' + value;
+})
+console.log("Parcours de la map des vêtements : ", text);
+
+
+//  je vais utiliser la fonction keys() pour obtenir toutes les clés de ma map
+let keys = mapVetement.keys();
+console.log("Clés de la map des vêtements : ", keys);
+
+
+// je vais utiliser la fonction has() pour vérifier l'existence d'une clé dans ma map
+let hasKey = mapVetement.has("Robes");
+console.log("La clé 'Robes' existe-t-elle dans la map ? ", hasKey);
+
+let couplesMap = mapVetement.entries();
+console.log("Couples clé-valeur de la map des vêtements : ", couplesMap);
+
+for(let couple of couplesMap){
+    console.log(couple);
+}
+
